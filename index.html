@@ -726,7 +726,7 @@
           <td>${esc(m.email)}</td><td>${esc(m.label)}</td>
           <td><span class="chip ${m.role === 'admin' ? 'gold' : ''}">${esc(m.role)}</span></td>
           <td>${m.active ? '啟用' : '停用'}</td>
-          <td>${locked ? '<span style="font-size:0.74rem;color:var(--slate-light);">主管理者鎖定</span>' : `<button class="btn btn-danger btn-sm" onclick="delMember('${esc(m.email)}')">移除</button>`}</td>
+          <td>${locked ? '<span style="font-size:0.74rem;color:var(--slate-light);">主管理者鎖定</span>' : `<button class="btn ${m.active ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="toggleMemberActive('${esc(m.email)}','${esc(m.label)}','${esc(m.role)}',${!m.active})">${m.active ? '停用' : '啟用'}</button>`}</td>
         </tr>`;
       }).join('');
       $('admBooksTbody').innerHTML = state.books.map(b => `<tr>
@@ -744,7 +744,12 @@
     };
     window.delNote = async id => { const { error } = await sb.rpc('qkb_delete_note', { p_id: id }); if (error) return toast('刪除失敗'); state.notes = state.notes.filter(n => n.id !== id); renderAll(); toast('已刪除筆記'); };
     window.delLog = async id => { const { error } = await sb.rpc('qkb_delete_practice_log', { p_id: id }); if (error) return toast('刪除失敗'); state.practice_logs = state.practice_logs.filter(l => l.id !== id); renderAll(); toast('已刪除打卡'); };
-    window.delMember = async email => { if (!confirm(`確定移除 ${email}？`)) return; const { error } = await sb.rpc('qkb_admin_delete_member', { p_email: email }); if (error) return toast('移除失敗：' + error.message); await bootstrap(); toast('已移除成員'); };
+    window.toggleMemberActive = async (email, label, role, nextActive) => {
+      if (!confirm(`確定將 ${email} 設為「${nextActive ? '啟用' : '停用'}」？`)) return;
+      const { error } = await sb.rpc('qkb_admin_upsert_member', { p_email: email, p_label: label, p_role: role, p_active: nextActive });
+      if (error) return toast('更新失敗：' + error.message);
+      await bootstrap(); toast(nextActive ? '已啟用成員' : '已停用成員');
+    };
 
     // Events
     $('googleLoginBtn').onclick = signInGoogle;
