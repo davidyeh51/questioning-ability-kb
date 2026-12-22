@@ -1,0 +1,28 @@
+-- =====================================================================
+-- 提問能力知識庫 (qkb_*) — Supabase Schema, RLS & SECURITY DEFINER RPCs
+-- 已部署至專案：cowljafosekwvxithwjd
+-- 安全原則：
+--   • 前端僅使用公開 URL 與 publishable/anon key，絕無 service_role key
+--   • 全部 5 張資料表啟用 RLS，並撤銷 anon / authenticated 直接讀寫權限
+--   • 所有讀寫一律經由 SECURITY DEFINER RPC 驗證 Google JWT email 白名單
+--   • 主管理者 davidyeh51@gmail.com 永久鎖定為 active admin
+-- =====================================================================
+
+-- Tables:
+--   public.qkb_members        (Google 帳號白名單與角色)
+--   public.qkb_books          (可擴充書籍/會議單元註冊表：BK01 已上線、BK02-BK04 預留)
+--   public.qkb_notes          (家庭/團隊共讀筆記)
+--   public.qkb_bookmarks      (個人投影片書籤)
+--   public.qkb_practice_logs  (提問句式實戰打卡)
+
+-- RPCs (authenticated only):
+--   qkb_bootstrap()
+--   qkb_add_note(p_book_code, p_slide_num, p_category, p_title, p_content)
+--   qkb_delete_note(p_id)
+--   qkb_toggle_bookmark(p_book_code, p_slide_num, p_label)
+--   qkb_add_practice_log(p_book_code, p_pattern_code, p_scenario, p_question_used, p_result_note)
+--   qkb_delete_practice_log(p_id)
+--   qkb_admin_upsert_member(p_email, p_label, p_role, p_active)
+--   qkb_admin_delete_member(p_email)
+--   qkb_admin_upsert_book(...)
+--   qkb_admin_delete_book(p_code)

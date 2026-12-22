@@ -1,0 +1,58 @@
+[
+  {
+    "code": "BK01",
+    "title": "《聰明人都這樣提問》",
+    "subtitle": "五章 44 個高成效提問句式：從資訊蒐集、談判推進到信任與激勵",
+    "author": "樋口裕一",
+    "status": "live",
+    "meeting_date": "2026-12-22",
+    "summary": "以麥肯錫金字塔架構濃縮全書序章＋五章 44 個實戰單元：掌握 3WHAT／3W1H、確實如此但是公式、三段式提問、動搖式提問、關鍵詞鏡像、俯瞰切換與盟友式激勵。",
+    "deck_url": "decks/bk01-smart-questioning.html",
+    "slide_count": 15,
+    "duration_min": 10,
+    "tags": ["基礎提問", "資訊蒐集", "談判推進", "信任建立", "危機化解", "團隊激勵"],
+    "sort_order": 1
+  },
+  {
+    "code": "BK02",
+    "title": "預留會議單元 02（待新增書目）",
+    "subtitle": "深度提問／批判性思考系列預留擴充槽位",
+    "author": "待定",
+    "status": "planned",
+    "meeting_date": "",
+    "summary": "管理者可於「後台管理」直接更新書名、作者、會議日期與簡報連結，無須修改網站架構。",
+    "deck_url": "",
+    "slide_count": 0,
+    "duration_min": 10,
+    "tags": ["預留擴充"],
+    "sort_order": 2
+  },
+  {
+    "code": "BK03",
+    "title": "預留會議單元 03（待新增書目）",
+    "subtitle": "AI 時代 Prompt 與提問思維系列預留擴充槽位",
+    "author": "待定",
+    "status": "planned",
+    "meeting_date": "",
+    "summary": "未來可擴充 AI 協作提問、蘇格拉底式提問或教練式提問等主題書籍簡報。",
+    "deck_url": "",
+    "slide_count": 0,
+    "duration_min": 10,
+    "tags": ["預留擴充"],
+    "sort_order": 3
+  },
+  {
+    "code": "BK04",
+    "title": "預留會議單元 04（待新增書目）",
+    "subtitle": "親子與家庭溝通提問系列預留擴充槽位",
+    "author": "待定",
+    "status": "planned",
+    "meeting_date": "",
+    "summary": "專為家庭成員共學預留之溝通與提問實踐單元。",
+    "deck_url": "",
+    "slide_count": 0,
+    "duration_min": 10,
+    "tags": ["預留擴充"],
+    "sort_order": 4
+  }
+]
