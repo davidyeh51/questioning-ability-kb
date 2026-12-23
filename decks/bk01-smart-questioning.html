@@ -880,7 +880,9 @@
     const savedSet = new Set();
     let sb = null;
     if (window.QKB_CONFIG && window.supabase) {
-      sb = window.supabase.createClient(window.QKB_CONFIG.SUPABASE_URL, window.QKB_CONFIG.SUPABASE_KEY);
+      sb = window.supabase.createClient(window.QKB_CONFIG.SUPABASE_URL, window.QKB_CONFIG.SUPABASE_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: window.QKB_CONFIG.STORAGE_KEY }
+      });
       loadBookmarks();
     }
 
